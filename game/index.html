@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Alchemy — Brew Compound Words</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">⚗️ Word Alchemy</div>
+  <div class="tagline">Brew compound words from a clue and a jumble of letters</div>
+</header>
+
+<main>
+  <!-- ============ START / HOW TO PLAY ============ -->
+  <section id="screen-start" class="screen">
+    <h1>⚗️ Word Alchemy</h1>
+    <p class="subtitle">Brew compound words — one clue, one jumble, two (or three!) parts.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Read the clue.</b> Each round gives you a clue for one compound word, like <i>“A tall yellow flower that turns to face the sun”</i>.</li>
+        <li><b>Click the letter tiles</b> (or type) to fill the word-part slots. The word splits into two parts — SUN + FLOWER.</li>
+        <li><b>Brew it!</b> Press <b>Brew</b> (or Enter) when every slot is full. Right word, points! Wrong word, try again.</li>
+        <li><b>8 rounds, 45 seconds each.</b> Faster brews earn more: 100 points + 2 per second left + a streak bonus.</li>
+      </ol>
+      <h2>The twist</h2>
+      <ul>
+        <li>From round 3 a wild tile <b class="wild-star">★</b> appears — it counts as <b>any letter</b>.</li>
+        <li>Round 5 is a <b>Double Brew</b>: the word has <b>three</b> parts, not two.</li>
+        <li>Stuck? A <b>hint</b> places a true letter for −10 points (2 per round).</li>
+      </ul>
+      <h2>Controls</h2>
+      <p class="controls">Mouse: click a tile to place it, click a filled slot to take it back · Keyboard: type letters · <b>Enter</b> brew · <b>Backspace</b> remove · <b>H</b> hint</p>
+    </div>
+
+    <button id="start-btn" class="big-btn">Start brewing →</button>
+    <p class="footnote">8 rounds · about 3 minutes a game · keyboard + mouse · no install, no network</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <span id="round-label">Round 1 / 8</span>
+      <span id="score-label">Score 0</span>
+      <span id="streak-label">Streak —</span>
+      <span class="timer"><span id="timer-fill"></span><span id="timer-text">45s</span></span>
+    </div>
+
+    <div id="brew-banner" class="banner" hidden>🔥 DOUBLE BREW — this word has THREE parts!</div>
+
+    <div class="clue-box">
+      <div class="clue-label">Clue</div>
+      <div id="clue-text" class="clue-text"></div>
+    </div>
+
+    <div id="slots" class="slots" aria-label="Word slots"></div>
+    <div id="feedback" class="feedback info"></div>
+
+    <div id="tiles" class="tiles" aria-label="Letter tiles"></div>
+
+    <div class="actions">
+      <button id="hint-btn" class="btn">💡 Hint <span id="hint-count">Hints left: 2</span></button>
+      <button id="brew-btn" class="btn primary">⚗️ Brew!</button>
+      <button id="next-btn" class="btn primary" hidden>Next round →</button>
+      <button id="help-btn" class="btn">?</button>
+    </div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen" hidden>
+    <div id="confetti" class="confetti"></div>
+    <h1>🏆 The cauldron rests!</h1>
+    <p id="end-verdict" class="subtitle"></p>
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="final-score">0</div><div class="stat-label">Score</div></div>
+      <div class="stat"><div class="stat-num" id="final-brewed">0 / 8</div><div class="stat-label">Words brewed</div></div>
+      <div class="stat"><div class="stat-num" id="final-perfect">0</div><div class="stat-label">First-try brews</div></div>
+      <div class="stat"><div class="stat-num" id="final-streak">×0</div><div class="stat-label">Best streak</div></div>
+    </div>
+    <button id="again-btn" class="big-btn">Brew again →</button>
+    <p class="footnote">New words every game — the cauldron never repeats a batch.</p>
+  </section>
+</main>
+
+<!-- How-to overlay, reachable from play with the ? button -->
+<div id="howto-overlay" class="overlay" hidden>
+  <div class="overlay-card">
+    <h2>How to play</h2>
+    <p>Read the clue, click tiles (or type) to fill the word parts, then <b>Brew</b>. A wild tile ★ counts as any letter. Round 5 is a Double Brew with three parts. 8 rounds, 45 seconds each.</p>
+    <p class="controls">Click tile = place · Click slot = take back · Enter = brew · Backspace = remove · H = hint (−10)</p>
+    <button id="howto-close" class="btn primary">Got it!</button>
+  </div>
+</div>
+
+<div id="selftest" class="selftest"></div>
+
+<script src="js/rng.js"></script>
+<script src="js/words.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
